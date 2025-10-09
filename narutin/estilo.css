@@ -1,34 +1,180 @@
-*{
-    padding: 0;
-    margin: 0;
-}
+*{ margin:0; padding:0; }
 .back{
-    background-image: url("img/image.png");
-    height: 1800px;
-    opacity: 90%;
-    display: flex;
-    flex-direction: column;
+  background-image:url("img/fundo.png");
+  min-height: 100vh;
+  background-color: rgba(0,0,0,0.9);
+  display:flex; flex-direction:column;
 }
-.titulo{
-    display: flex;
-    justify-content: center
-}
-.tituloimg{
-    width: 600px;
-    height: 250px;
-    margin-top: 30px;
-}
+
+.titulo{ display:flex; justify-content:center; }
+
+.tituloimg{ width:600px; height:250px; margin-top:30px; }
+
+.geral{ display:flex; flex-direction:column; align-items:center; }
+
 .conteudo{
-    background-color: rgb(15, 14, 14);
-    opacity: 95%;
-    width: 1700px;
-    height: 1000px;
-    border-radius: 50px;
-    box-shadow: 2px 2px 20px 10px rgb(255, 124, 17);
-    margin: 60px;
+  position: relative;
+  background-color: #0f0e0e;
+  opacity: 95%;
+  width: 90%;
+  height: 1000px;
+  border-radius: 50px;
+  box-shadow: 2px 2px 20px 10px rgb(255,124,17);
+  margin: 60px;
+  display: flex;
+  flex-direction: row;
 }
-.geral{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+
+.subConteudo{
+  flex-direction: column;
+}
+
+.descrição{
+  background-color: #0f0e0e;
+  width: 900px;
+  margin-left: 80px;
+}
+
+.texto{
+  color: aliceblue;
+}
+
+.direito{
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  margin-left: 200px;
+}
+
+.icons{
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 800px;
+  height: 800px;
+  border-radius: 40px;
+  overflow: hidden;
+}
+.icons[data-offset="laranja"]{
+  background-image: url("img/backnaruto.png");
+  background-size: 1900px 1000px;
+  box-shadow: 2px 2px 30px 5px rgb(255,124,17);
+}
+
+.icons[data-offset="roxo"]{
+  background-image: url("img/backsasuke.png");
+  box-shadow: 2px 2px 30px 5px rgb(95, 3, 170);
+}
+
+.icons[data-offset="azul"]{
+  background-image: url("img/backkakashi.png");
+  box-shadow: 2px 2px 30px 5px rgb(4, 31, 184);
+}
+
+.icons[data-offset="rosa"]{
+  background-image: url("img/backsakura.png");
+  box-shadow: 2px 2px 30px 5px rgb(228, 27, 194);
+}
+
+.icons[data-offset="marrom"]{
+  background-image: url("img/backyamato.png");
+  box-shadow: 2px 2px 30px 5px rgb(68, 26, 5);
+}
+
+.icons[data-offset="preto"]{
+  background-image: url("img/image.png");
+  box-shadow: 2px 2px 30px 5px rgb(27, 35, 46);
+}
+
+.comp[data-offset="laranja"]{
+  height: 800px;
+}
+
+.comp[data-offset="roxo"]{
+  height: 930px;
+}
+
+.comp[data-offset="azul"]{
+  height: 1000px;
+  margin-left: 89px;
+}
+
+.comp[data-offset="rosa"]{
+  height: 830px;
+  margin-left: 130px;
+}
+.comp[data-offset="marrom"]{
+  height: 800px;
+  margin-left: 140px;
+}
+.comp[data-offset="preto"]{
+  height: 700px;
+  margin-top: 40px;
+}
+
+.carousel-card::after{
+  /* borda glow no item central */
+  content:"";
+  position:absolute; inset:0;
+  pointer-events:none;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(255,124,17,.9);
+  transition: box-shadow .6s;
+}
+
+.carousel-card[data-offset="0"]::after{
+  box-shadow: 0 0 0 3px rgba(255,124,17,.9), 0 0 30px 6px rgba(255,124,17,.35) inset;
+}
+
+.carousel{
+  width: min(920px, 95%);
+  height: min(460px, 65vh);
+  margin-left: 40px; 
+  margin-top: 70px;
+}
+
+.carousel-stage{
+  width:100%;
+  height:100%;
+  perspective:1000px;
+}
+
+/* Cartões */
+.carousel-card{
+  position:absolute;
+  top:50%; left:50%;
+  width:min(360px, 78%);
+  height:min(420px, 70%);
+  transform:translate(-50%,-50%);
+  border-radius:16px;
+  overflow:hidden;
+  background:#1b1b1b;
+  box-shadow:0 14px 40px rgba(0,0,0,.45);
+  transition:transform .55s cubic-bezier(.22,.61,.36,1),
+  opacity .55s, filter .55s;
+  will-change: transform, opacity, filter;
+  cursor:pointer;
+}
+.carousel-card img{
+  width:100%; height:100%; object-fit:cover;
+}
+
+/* Apenas 3 visíveis: -1, 0, 1 */
+.carousel-card[data-offset="0"]{
+  z-index: 30;
+  transform: translate(-50%,-50%) scale(1);
+}
+.carousel-card[data-offset="-1"]{
+  z-index: 20;
+  transform: translate(calc(-50% - 260px), -50%) rotateY(8deg) scale(.86);
+}
+.carousel-card[data-offset="1"]{
+  z-index: 20;
+  transform: translate(calc(-50% + 260px), -50%) rotateY(-8deg) scale(.86);
+}
+
+/* Tudo fora desses offsets some visual/mente e não clica */
+.carousel-card[data-offset="out"]{
+  opacity:0; pointer-events:none; z-index: 0;
+  transform: translate(-50%,-50%) scale(.6);
 }
