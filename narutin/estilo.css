@@ -86,6 +86,30 @@
   box-shadow: 2px 2px 30px 5px rgb(27, 35, 46);
 }
 
+.conteudo[data-offset="laranja"]{
+  box-shadow: 2px 2px 30px 5px rgb(255,124,17);
+}
+
+.conteudo[data-offset="roxo"]{
+  box-shadow: 2px 2px 30px 5px rgb(95, 3, 170);
+}
+
+.conteudo[data-offset="azul"]{
+  box-shadow: 2px 2px 30px 5px rgb(4, 31, 184);
+}
+
+.conteudo[data-offset="rosa"]{
+  box-shadow: 2px 2px 30px 5px rgb(228, 27, 194);
+}
+
+.conteudo[data-offset="marrom"]{
+  box-shadow: 2px 2px 30px 5px rgb(68, 26, 5);
+}
+
+.conteudo[data-offset="preto"]{
+  box-shadow: 2px 2px 30px 5px rgb(27, 35, 46);
+}
+
 .comp[data-offset="laranja"]{
   height: 800px;
 }
@@ -113,7 +137,7 @@
 }
 
 .carousel-card::after{
-  /* borda glow no item central */
+
   content:"";
   position:absolute; inset:0;
   pointer-events:none;
@@ -122,8 +146,12 @@
   transition: box-shadow .6s;
 }
 
-.carousel-card[data-offset="0"]::after{
+.carousel-card[data-offset="0"][data-glow="laranja"]::after{
   box-shadow: 0 0 0 3px rgba(255,124,17,.9), 0 0 30px 6px rgba(255,124,17,.35) inset;
+}
+
+.carousel-card[data-offset="0"][data-glow="roxo"]::after{
+  box-shadow: 0 0 0 3px #9dff00e6, 0 0 30px 6px rgba(255,124,17,.35) inset;
 }
 
 .carousel{
@@ -139,7 +167,6 @@
   perspective:1000px;
 }
 
-/* Cartões */
 .carousel-card{
   position:absolute;
   top:50%; left:50%;
@@ -159,7 +186,6 @@
   width:100%; height:100%; object-fit:cover;
 }
 
-/* Apenas 3 visíveis: -1, 0, 1 */
 .carousel-card[data-offset="0"]{
   z-index: 30;
   transform: translate(-50%,-50%) scale(1);
@@ -173,7 +199,6 @@
   transform: translate(calc(-50% + 260px), -50%) rotateY(-8deg) scale(.86);
 }
 
-/* Tudo fora desses offsets some visual/mente e não clica */
 .carousel-card[data-offset="out"]{
   opacity:0; pointer-events:none; z-index: 0;
   transform: translate(-50%,-50%) scale(.6);
