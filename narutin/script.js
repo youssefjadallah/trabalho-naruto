@@ -1,4 +1,3 @@
-
 function animação() {
   const palco = document.getElementById('carousel-stage');
 
@@ -10,6 +9,44 @@ function animação() {
     'img/sai.png',
     'img/sakura.png'
   ];
+  const descricoes = [
+    `<strong>Naruto Uzumaki</strong>, o ninja da Vila da Folha, nasceu marcado pela solidão.<br><br>
+Dentro dele, a <strong>Raposa de Nove Caudas</strong> — um poder temido, uma cicatriz do destino.<br><br>
+Mas ele transformou dor em força, teimosia em propósito e isolamento em esperança.<br><br>
+Sonha em se tornar <strong>Hokage</strong>, não pelo poder, mas para que todos reconheçam sua existência.<br><br>
+Naruto é a prova de que quem nunca desiste pode mudar o próprio destino.`,
+
+    `<strong>Sasuke Uchiha</strong>, o último sobrevivente do clã Uchiha.<br><br>
+Viveu entre a luz e a sombra, entre o amor e a vingança.<br><br>
+Carrega o peso do passado, buscando força para <strong>vingar seu clã destruído</strong>.<br><br>
+Em seu caminho, o ódio e a dor o tornaram frio — mas não apagaram a chama do vínculo com seus companheiros.<br><br>
+No fundo, Sasuke ainda busca <strong>redenção</strong> e um lugar onde possa pertencer.`,
+
+    `<strong>Kakashi Hatake</strong>, o ninja que copia.<br><br>
+Conhecido por sua calma e inteligência, carrega em um olho o <strong>poder do Sharingan</strong> e no outro o peso de muitas perdas.<br><br>
+Foi aluno, companheiro e mestre — e cada papel deixou cicatrizes.<br><br>
+Esconde emoções atrás da máscara, mas protege seus alunos com tudo o que tem.<br><br>
+Seu verdadeiro poder não vem das técnicas, e sim da <strong>lealdade e da experiência</strong>.`,
+
+    `<strong>Yamato</strong>, o ninja silencioso moldado pelos experimentos de Orochimaru.<br><br>
+Herdou o poder do <strong>Primeiro Hokage</strong> — capaz de controlar a própria natureza com o Mokuton.<br><br>
+Sereno e disciplinado, lidera com firmeza, mas traz dentro de si a dor de um passado imposto.<br><br>
+Sua força é a tranquilidade, e seu maior dom é manter o equilíbrio entre o caos e a razão.<br><br>
+No silêncio, Yamato é o elo que mantém o time unido.`,
+
+    `<strong>Sai</strong>, o ninja sem emoções, criado nas fileiras frias da ANBU Raiz.<br><br>
+Viu o mundo apenas em missões e relatórios, até conhecer o verdadeiro significado de <strong>amizade</strong>.<br><br>
+A arte é sua linguagem, o pincel é sua voz.<br><br>
+Cada desenho que ganha vida reflete o que há dentro dele — sentimentos que ele aprendeu a compreender aos poucos.<br><br>
+Por trás do sorriso ensaiado, vive alguém que finalmente começou a sentir.`,
+
+    `<strong>Sakura Haruno</strong>, a kunoichi de coração determinado e mente afiada.<br><br>
+De uma garota insegura, tornou-se uma das mais poderosas <strong>ninjas médicas</strong> da história.<br><br>
+Aprendeu com Tsunade que força e sensibilidade podem coexistir.<br><br>
+Sua coragem nasce do amor e da vontade de proteger quem ama.<br><br>
+Sakura é a prova de que o verdadeiro poder vem do coração — e de nunca desistir.`
+  ];
+  const cores = ['laranja', 'roxo', 'azul', 'marrom', 'preto', 'rosa'];
 
   const cartoes = [];
   let i = 0;
@@ -89,6 +126,24 @@ function animação() {
     let conteudo = document.querySelector('.conteudo')
     let cor = document.querySelector('.icons')
     let imag = document.querySelector('.comp')
+    const descricao = document.querySelector('.descrição');
+    const texto = descricao.querySelector('.texto');
+
+    const corAtual = cores[indice];
+    cor.dataset.offset = corAtual;
+    imag.dataset.offset = corAtual;
+    conteudo.dataset.offset = corAtual;
+    descricao.dataset.glow = corAtual;
+
+    imag.src = `img/${corAtual}comp.png`;
+
+    // Transição suave de texto
+    texto.style.opacity = '0';
+    setTimeout(() => {
+      texto.innerHTML = descricoes[indice];
+      texto.style.opacity = '1';
+    }, 100);
+
     switch (indice) {
       case 0:
         cor.dataset.offset = "laranja";
